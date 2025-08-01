@@ -94,7 +94,7 @@ published: {improved_metadata.get("date", "")}
                 url,
                 data=markdown,
                 headers={
-                    "Authorization": "Bearer 62db5f22e79103721bade9802c6b70137e42dca893cee6e9ee4baac4a85b060a",
+                    "Authorization": f"Bearer {settings.OBSIDIAN_TOKEN or ''}",
                     "Content-Type": "text/markdown",
                 }
             ) as response:

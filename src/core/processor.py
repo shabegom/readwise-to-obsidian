@@ -76,7 +76,7 @@ def gather_new_document_keys(
     return new_keys
 
 
-def validate_and_enrich_documents(
+async def validate_and_enrich_documents(
     new_keys: List[str], 
     documents: Dict[str, Any]
 ) -> List[Dict[str, Any]]:
@@ -113,7 +113,7 @@ def validate_and_enrich_documents(
             logger.info("Processing newsletter with id: %s", parsed_doc_id)
             
             # Try to get actual URL
-            url = asyncio.run(get_newsletter_url(parsed_doc_id))
+            url = await get_newsletter_url(parsed_doc_id)
             if url:
                 doc["url"] = url
                 doc["site_name"] = doc.get("author", "")
@@ -285,7 +285,7 @@ async def reader_to_raindrop() -> None:
     logger.info("Found %d new documents", len(new_keys))
     
     # Validate and enrich documents
-    validated_docs = validate_and_enrich_documents(new_keys, documents)
+    validated_docs = await validate_and_enrich_documents(new_keys, documents)
     
     if not validated_docs:
         logger.info("No validated documents to process")
